@@ -8,6 +8,13 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LINE } from './line.ts';
 
+// The gate refuses a line over 200 characters, so refuse it first, loudly,
+// rather than hand in an entry that scores zero for length.
+const MAX_CHARS = 200;
+if (LINE.length > MAX_CHARS) {
+  throw new Error(`the excuse is ${LINE.length} characters; the cap is ${MAX_CHARS}`);
+}
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), LINE);
